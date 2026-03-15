@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONAR STORE - ประสบการณ์แห่งอนาคต</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #fbfbfd;
+            color: #1d1d1f;
+            overflow-x: hidden; 
+        }
+
+        /* --- Nav --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 13px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover { opacity: 1; }
+        .logo-text { font-weight: 700 !important; letter-spacing: 1px; opacity: 1 !important; }
+
+        /* --- 1. Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #fbfbfd;
+            position: relative; 
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10; 
+            padding: 50px; 
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-content:hover {
+            transform: scale(1.02); 
+        }
+
+        /* เอฟเฟกต์ตัวอักษรแบบแสงวิ่งผ่านทีละตัว */
+        .premium-text {
+            font-size: 76px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            
+            /* พื้นฐานสีเข้ม (#1d1d1f) แทรกด้วยแสงสีเงินสว่าง (#e5e5ea) วิ่งเอียงๆ (120deg) */
+            background: linear-gradient(
+                120deg, 
+                #1d1d1f 35%, 
+                #f5f5f7 50%, 
+                #1d1d1f 65%
+            );
+            background-size: 200% auto;
+            
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* แอนิเมชันความเร็ว 3 วินาที วิ่งไม่หยุด */
+            animation: shine 3s linear infinite;
+        }
+
+        /* แอนิเมชันวิ่งแสง */
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .premium-subtext {
+            font-size: 14px;
+            color: #86868b;
+            letter-spacing: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+
+        .hero-content:hover .premium-subtext {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator p { font-size: 12px; margin-bottom: 5px; font-weight: 500; letter-spacing: 1px; color: #1d1d1f; }
+        .scroll-indicator .arrow { width: 1px; height: 30px; background-color: #1d1d1f; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* --- 2. Brand Value Section --- */
+        .brand-value {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .section-title { font-size: 48px; font-weight: 700; letter-spacing: -1px; margin-bottom: 20px; }
+        .section-subtitle { font-size: 18px; color: #a1a1a6; max-width: 700px; margin: 0 auto 80px auto; line-height: 1.6; }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-item h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; color: #f5f5f7; }
+        .feature-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #0071e3; }
+        .feature-item p { font-size: 15px; color: #86868b; line-height: 1.6; }
+
+        /* --- 3. Ecosystem / Service Section --- */
+        .ecosystem-section {
+            padding: 120px 20px;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .ecosystem-image {
+            max-width: 1200px;
+            height: 600px;
+            margin: 0 auto 50px auto;
+            background-color: #f5f5f7;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #86868b;
+        }
+
+        .ecosystem-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .ecosystem-text { max-width: 800px; margin: 0 auto; }
+        .ecosystem-text h2 { font-size: 40px; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.5px; }
+        .ecosystem-text p { font-size: 18px; color: #6e6e73; line-height: 1.6; }
+
+        /* --- 4. Call to Action (CTA) --- */
+        .cta-bottom {
+            background-color: #fbfbfd;
+            padding: 100px 20px 120px 20px;
+            text-align: center;
+            border-top: 1px solid #e5e5ea;
+        }
+
+        .cta-bottom h2 { font-size: 48px; font-weight: 700; margin-bottom: 40px; }
+        
+        .btn-group-center { display: flex; justify-content: center; gap: 20px; }
+        .btn { padding: 16px 40px; border-radius: 30px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; }
+        .btn-primary { background-color: #1d1d1f; color: white; }
+        .btn-primary:hover { background-color: #424245; transform: scale(1.05); }
+        .btn-secondary { background-color: transparent; color: #1d1d1f; border: 1px solid #1d1d1f; }
+        .btn-secondary:hover { background-color: #1d1d1f; color: white; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #f5f5f7;
+            padding: 40px 20px;
+            font-size: 12px;
+            color: #6e6e73;
+            text-align: center;
+        }
+
+        .page-transition {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: #fbfbfd; z-index: 9999; opacity: 0;
+            pointer-events: none; transition: opacity 0.4s ease;
+        }
+        .page-transition.active { opacity: 1; pointer-events: all; }
+
+        @media (max-width: 900px) {
+            .premium-text { font-size: 42px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .ecosystem-image { height: 400px; }
+            .btn-group-center { flex-direction: column; padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="logo-text">SONAR</a></li>
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="products.html">สินค้า</a></li>
+            <li><a href="services.html">บริการของเรา</a></li>
+            <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        
+        <div class="hero-content" onclick="goToProducts()">
+            <h1 class="premium-text">SONAR PREMIUM EV-CAR</h1>
+            <p class="premium-subtext">คลิกเพื่อเลือกชมสินค้า</p>
+        </div>
+
+        <div class="scroll-indicator">
+            <p>SCROLL</p>
+            <div class="arrow"></div>
+        </div>
+    </header>
+
+    <section class="brand-value">
+        <h2 class="section-title">ยกระดับประสบการณ์ยานยนต์</h2>
+        <p class="section-subtitle">SONAR มอบบริการแบบครบวงจรตั้งแต่ขั้นตอนการเลือกซื้อไปจนถึงบริการหลังการขาย เพื่อให้คุณมั่นใจและสะดวกสบายในทุกเส้นทาง</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>Online</h3>
+                <h4>สั่งจองง่ายผ่านระบบออนไลน์</h4>
+                <p>สัมผัสความสะดวกสบายในการเลือกรุ่นรถ เปรียบเทียบสเปค ปรับแต่งสี และจัดการธุรกรรมการจองได้ง่ายๆ ผ่านเว็บไซต์ของเราตลอด 24 ชั่วโมง โดยไม่ต้องเดินทางไปยังศูนย์บริการ</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>เราเป็นตัวแทนจำหน่ายโดยตรง</h3>
+                <h4>มั่นใจได้ในคุณภาพและมาตรฐาน</h4>
+                <p>การันตีความปลอดภัยและคุณภาพของรถยนต์ทุกคัน เพราะเราคือตัวแทนจำหน่ายอย่างเป็นทางการที่ได้รับการแต่งตั้งจากผู้ผลิตโดยตรง หมดกังวลเรื่องการนำเข้าและอะไหล่แท้</p>
+            </div>
+            
+            <div class="feature-item">
+                <h3>Premium</h3>
+                <h4>บริการหลังการขายเหนือระดับ</h4>
+                <p>อุ่นใจด้วยศูนย์บริการที่ได้มาตรฐานระดับสากล พร้อมบริการช่วยเหลือฉุกเฉิน 24 ชั่วโมง การอัปเดตซอฟต์แวร์ไร้สาย (OTA) และการรับประกันคุณภาพแบตเตอรี่ยาวนานสูงสุด 8 ปี</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ecosystem-section">
+        
+        <div class="ecosystem-text">
+            <h2>บริการที่เข้าใจทุกไลฟ์สไตล์ของคุณ</h2>
+            <p>เราไม่ได้สร้างเพียงแค่รถยนต์ไฟฟ้า แต่เราสร้าง "ระบบนิเวศ (Ecosystem)" ที่ตอบโจทย์การใช้ชีวิตยุคใหม่ ไม่ว่าจะเป็นบริการนำรถไปให้ทดลองขับถึงหน้าบ้าน (Test Drive at Home) หรือบริการสินเชื่อทางการเงินที่ยืดหยุ่น ทุกขั้นตอนถูกออกแบบมาเพื่อลดความยุ่งยาก และมอบประสบการณ์ที่น่าประทับใจที่สุดให้กับคุณ</p>
+        </div>
+    </section>
+
+    <section class="cta-bottom">
+        <h2>เริ่มต้นการเดินทางแห่งอนาคตไปกับเรา</h2>
+        <div class="btn-group-center">
+            <a href="contact.html" class="btn btn-primary">ติดต่อศูนย์บริการ / นัดทดลองขับ</a>
+            <a href="products.html" class="btn btn-secondary">เลือกชมรุ่นรถยนต์ทั้งหมด</a>
+        </div>
+    </section>
+
+    <div class="page-transition" id="pageTransition"></div>
+
+    <footer>
+        <p>Copyright © 2026 SONAR AUTOMOTIVE (THAILAND) CO., LTD. All rights reserved.</p>
+        <p style="margin-top: 10px;">นโยบายความเป็นส่วนตัว | เงื่อนไขการใช้งาน | แผนผังเว็บไซต์</p>
+    </footer>
+
+    <script>
+        function goToProducts() {
+            document.getElementById('pageTransition').classList.add('active');
+            setTimeout(() => {
+                window.location.href = 'products.html';
+            }, 400);
+        }
+    </script>
+
+</body>
+</html>

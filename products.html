@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าและราคา - SONAR STORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #fbfbfd;
+            color: #1d1d1f;
+            overflow-x: hidden; 
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 12px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover { opacity: 1; }
+        .logo-text { font-weight: 600; letter-spacing: 1px; }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100vh; 
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide {
+            min-width: 100%; 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px; /* เพิ่มพื้นที่ด้านบนเล็กน้อย */
+            padding-bottom: 40px;
+        }
+
+        .slide-info {
+            margin-bottom: 30px;
+        }
+
+        .slide-info h2 {
+            font-size: 48px; 
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .slide-info p.tagline {
+            font-size: 18px;
+            color: #86868b;
+            margin-bottom: 15px;
+        }
+
+        /* --- ส่วนที่เพิ่มใหม่: ราคาและสเปค --- */
+        .slide-price {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 15px;
+        }
+
+        .spec-highlight {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            font-size: 14px;
+            color: #6e6e73;
+            background-color: rgba(0,0,0,0.02);
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .spec-item strong {
+            display: block;
+            font-size: 18px;
+            color: #1d1d1f;
+            margin-bottom: 2px;
+        }
+        /* ----------------------------------- */
+
+        .slide-image {
+            width: 90%;
+            max-width: 900px; /* ปรับขนาดรูปรถลงเล็กน้อยเพื่อให้สมดุลกับข้อความ */
+            height: 45vh; /* ปรับความสูงรูปรถ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1)); 
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            min-width: 160px;
+        }
+
+        .btn-primary {
+            background-color: #0071e3;
+            color: white;
+        }
+        .btn-primary:hover { background-color: #0077ed; }
+
+        .btn-secondary {
+            background-color: rgba(0,0,0,0.05);
+            color: #1d1d1f;
+        }
+        .btn-secondary:hover { background-color: rgba(0,0,0,0.1); }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1d1d1f;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            transform: translateY(-50%) scale(1.1); 
+        }
+
+        .arrow-left { left: 40px; }
+        .arrow-right { right: 40px; }
+
+        footer { display: none; }
+
+        @media (max-width: 768px) {
+            .slide-info h2 { font-size: 36px; }
+            .slide-price { font-size: 24px; }
+            .spec-highlight { gap: 15px; flex-wrap: wrap; padding: 10px; }
+            .spec-item strong { font-size: 16px; }
+            .slide-image { height: 35vh; }
+            .nav-arrow { width: 45px; height: 45px; font-size: 18px;}
+            .arrow-left { left: 15px; }
+            .arrow-right { right: 15px; }
+            .btn-group { flex-direction: column; gap: 10px;}
+            .btn { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="logo-text">SONAR </a></li>
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="products.html">สินค้า</a></li>
+            <li><a href="services.html">บริการของเรา</a></li>
+            <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <main class="slider-container">
+        
+        <button class="nav-arrow arrow-left" onclick="moveSlide(-1)">❮</button>
+
+        <div class="slider-track" id="sliderTrack">
+            
+            <div class="slide">
+                <div class="slide-info">
+                    <h2>Tesla Model Y</h2>
+                    <p class="tagline">ผู้นำเทคโนโลยีขับเคลื่อนอัจฉริยะ พร้อมพื้นที่กว้างขวาง</p>
+                    <p class="slide-price">เริ่มต้น ฿1,749,000</p>
+                    <div class="spec-highlight">
+                        <div class="spec-item"><strong>533 กม.</strong>ระยะทาง (WLTP)</div>
+                        <div class="spec-item"><strong>5.0 วิ</strong>0-100 กม./ชม.</div>
+                        <div class="spec-item"><strong>250 kW</strong>ชาร์จเร็วสูงสุด</div>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="img/image copy 4.png" alt="Tesla Model Y">
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">สั่งจองล่วงหน้า</a>
+                    <a href="details.html" class="btn btn-secondary">ดูข้อมูลเพิ่มเติม</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-info">
+                    <h2>TOYOTA BZ-4X</h2>
+                    <p class="tagline">ขับขี่นุ่มนวล มั่นใจด้วยมาตรฐานความปลอดภัยระดับโลก</p>
+                    <p class="slide-price">เริ่มต้น ฿1,836,000</p>
+                    <div class="spec-highlight">
+                        <div class="spec-item"><strong>411 กม.</strong>ระยะทาง (WLTP)</div>
+                        <div class="spec-item"><strong>7.5 วิ</strong>0-100 กม./ชม.</div>
+                        <div class="spec-item"><strong>150 kW</strong>ชาร์จเร็วสูงสุด</div>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="img/image copy 3.png" alt="TOYOTA BZ-4X">
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">สั่งจองล่วงหน้า</a>
+                    <a href="details.html" class="btn btn-secondary">ดูข้อมูลเพิ่มเติม</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-info">
+                    <h2>Changan Avatar 11</h2>
+                    <p class="tagline">ดีไซน์แห่งอนาคต ผสาน AI อัจฉริยะและห้องโดยสารสุดหรู</p>
+                    <p class="slide-price">เริ่มต้น ฿2,099,000</p>
+                    <div class="spec-highlight">
+                        <div class="spec-item"><strong>680 กม.</strong>ระยะทาง (CLTC)</div>
+                        <div class="spec-item"><strong>3.98 วิ</strong>0-100 กม./ชม.</div>
+                        <div class="spec-item"><strong>240 kW</strong>ชาร์จเร็วสูงสุด</div>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="img/image copy 2.png" alt="Changan Avatar 11">
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">สั่งจองล่วงหน้า</a>
+                    <a href="details.html" class="btn btn-secondary">ดูข้อมูลเพิ่มเติม</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-info">
+                    <h2>Xiaomi SU7</h2>
+                    <p class="tagline">ขีดสุดแห่งสมรรถนะ เชื่อมต่อระบบนิเวศ Xiaomi เต็มรูปแบบ</p>
+                    <p class="slide-price">ประมาณ ฿2,599,000 (Limited)</p>
+                    <div class="spec-highlight">
+                        <div class="spec-item"><strong>800 กม.</strong>ระยะทาง (CLTC)</div>
+                        <div class="spec-item"><strong>2.78 วิ</strong>0-100 กม./ชม.</div>
+                        <div class="spec-item"><strong>MA-OS</strong>ระบบปฏิบัติการ</div>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="img/image copy.png" alt="Xiaomi SU7">
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary">สั่งจองล่วงหน้า</a>
+                    <a href="details.html" class="btn btn-secondary">ดูข้อมูลเพิ่มเติม</a>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="nav-arrow arrow-right" onclick="moveSlide(1)">❯</button>
+
+    </main>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const track = document.getElementById('sliderTrack');
+        const totalSlides = slides.length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            } 
+            else if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+    </script>
+
+</body>
+</html>
